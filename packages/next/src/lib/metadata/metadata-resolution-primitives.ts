@@ -494,6 +494,13 @@ export function mergeViewport({
     for (const key_ in viewport) {
       const key = key_ as keyof Viewport
 
+      // A field that is present but `undefined` was not given a value. It must
+      // not override the value inherited from a parent segment, or the default,
+      // in the same way a field that is absent doesn't.
+      if (viewport[key] === undefined) {
+        continue
+      }
+
       switch (key) {
         case 'themeColor': {
           newResolvedViewport.themeColor = resolveThemeColor(

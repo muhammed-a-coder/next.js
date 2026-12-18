@@ -811,7 +811,29 @@ describe('accumulateViewport', () => {
       const viewport = await accumulateViewport([{ initialScale: undefined }])
       expect(viewport).toMatchObject({
         width: 'device-width',
-        initialScale: undefined,
+        initialScale: 1,
+      })
+    })
+
+    it('should keep the inherited layout when a viewport field is set undefined explicitly', async () => {
+      const viewport = await accumulateViewport([
+        { width: 'device-width', initialScale: 2, maximumScale: 3 },
+        { width: undefined, initialScale: undefined, maximumScale: undefined },
+      ])
+      expect(viewport).toMatchObject({
+        width: 'device-width',
+        initialScale: 2,
+        maximumScale: 3,
+      })
+    })
+
+    it('should keep the inherited themeColor when it is set undefined explicitly', async () => {
+      const viewport = await accumulateViewport([
+        { themeColor: '#000' },
+        { themeColor: undefined },
+      ])
+      expect(viewport).toMatchObject({
+        themeColor: [{ color: '#000' }],
       })
     })
   })
